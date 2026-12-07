@@ -16,11 +16,19 @@ export default function Home() {
   // loading screen
   if (!movies) {
     return (
-      <div className="min-h-screen bg-gray-950 flex items-center justify-center">
-        <p className="text-xl text-white">Loading movies...</p>
+      <div className="min-h-screen bg-yellow-100 flex items-center justify-center">
+        <div className="bg-yellow-200 p-8 rounded-xl shadow-md text-center">
+          <p className="text-xl font-semibold text-yellow-800">
+            Loading movies...
+          </p>
+        </div>
       </div>
     );
   }
+
+  // do some logic here to get the 5 most popular movies
+  // i suppose I could make anohter query, but id rather do it manually tbh
+  // make a copy, sortby(rating), truncate to 5 items
 
   return (
     <div className="min-h-screen bg-yellow-100 text-gray-800">
@@ -45,8 +53,12 @@ export default function Home() {
           <h2 className="text-3xl font-bold mb-2">Popular Movies</h2>
         </div>
 
+        {/* eventually I'll have a carousel with the 5 movies that have the highest avg reviews */}
+        {/* and then this grid with all movies below it */}
+        {/* and maybe some more hover effects or something */}
+
         {/* Movie grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {movies.map((movie) => (
             <Link to={`/movies/${movie.id}`}>
               <div
