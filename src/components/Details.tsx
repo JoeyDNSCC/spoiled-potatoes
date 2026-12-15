@@ -2,6 +2,7 @@ import { useParams } from "react-router";
 import { useState, useEffect } from "react";
 import type { Movie } from "../types";
 import logo from "../assets/poisonous_potato.png";
+import Carousel from "../components/Carousel";
 
 export default function Details() {
   const { id } = useParams();
@@ -99,6 +100,42 @@ export default function Details() {
             </div>
           </div>
         </div>
+
+        <Carousel
+          items={(movie.reviews ?? []).filter((review) => review.isPublished)}
+          title="Critic Reviews"
+          renderItem={(review) => (
+            <div
+              className="bg-yellow-200 rounded-2xl p-8 shadow-md
+    min-h-[280px] flex flex-col justify-between"
+            >
+              {/* Review header */}
+              <div className="flex justify-between items-center mb-6">
+                <div>
+                  <h3 className="text-xl font-bold">
+                    {review.user?.name ?? "Anonymous"}
+                  </h3>
+
+                  <p className="text-sm text-gray-600">
+                    {new Date(review.createdDate).toLocaleDateString()}
+                  </p>
+                </div>
+
+                <span
+                  className="bg-yellow-400 px-4 py-2 rounded-full
+        font-bold text-lg"
+                >
+                  ★ {review.rating}/10
+                </span>
+              </div>
+
+              {/* Review description */}
+              <p className="text-gray-700 text-lg whitespace-pre-line">
+                {review.description}
+              </p>
+            </div>
+          )}
+        />
       </main>
     </div>
   );

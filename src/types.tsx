@@ -1,3 +1,20 @@
+export interface Movie {
+  id: number;
+  genreId: number;
+  audienceRatingId: number;
+  title: string;
+  description: string;
+  runtime: number;
+  releaseDate: string;
+  imageUrl: string;
+  reviewCount: number;
+  averageRating: number | null;
+  createdDate: string;
+  genre: Genre;
+  audienceRating: AudienceRating;
+  reviews: Review[] | null;
+}
+
 export interface Genre {
   id: number;
   title: string;
@@ -6,10 +23,6 @@ export interface Genre {
 export interface AudienceRating {
   id: number;
   title: string;
-}
-
-export interface User {
-  name: string;
 }
 
 export interface Review {
@@ -23,15 +36,8 @@ export interface Review {
   user: User;
 }
 
-export interface Movie {
-  id: number;
-  title: string;
-  description: string;
-  runtime: number;
-  releaseDate: string;
-  createdDate: string;
-  imageUrl: string;
-  genre: Genre;
-  audienceRating: AudienceRating;
-  reviews?: Review[];
+export interface User {
+  userId: string;
+  name: string;
+  email: string;
 }

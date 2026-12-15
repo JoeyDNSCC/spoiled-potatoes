@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import type { Movie } from "../types";
 import { Link } from "react-router";
 import logo from "../assets/poisonous_potato.png";
+import Carousel from "../components/Carousel";
 
 export default function Home() {
   const [movies, setMovies] = useState<Movie[] | null>(null);
@@ -26,14 +27,18 @@ export default function Home() {
     );
   }
 
-  // do some logic here to get the 5 most popular movies
-  // i suppose I could make anohter query, but id rather do it manually tbh
-  // make a copy, sortby(rating), truncate to 5 items
+  const topMovies = [...movies]
+    .filter((movie) => movie.averageRating !== null && movie.reviewCount > 0)
+    .sort((a, b) => b.averageRating! - a.averageRating!)
+    .slice(0, 5);
+
+  console.log("All movies:", movies);
+  console.log("Top movies:", topMovies);
 
   return (
     <div className="min-h-screen bg-yellow-100 text-gray-800">
       {/* banner */}
-      <header className="bg-yellow-400 border-b border-yellow-600 shadow-lg max-w-7xl mx-auto px-6 py-5 flex items-center gap-4">
+      <header className="bg-yellow-400 border-b border-yellow-600 shadow-lg mx-auto px-6 py-5 flex items-center gap-4">
         <img
           src={logo}
           alt="Spoiled Potatoes logo"
@@ -48,17 +53,52 @@ export default function Home() {
       </header>
 
       {/* Main content */}
-      <main className="max-w-7xl mx-auto px-6 py-10">
-        <div className="mb-8">
-          <h2 className="text-3xl font-bold mb-2">Popular Movies</h2>
-        </div>
+      <main className="py-10">
+        <Carousel
+          items={topMovies}
+          title="Highest Rated Movies"
+          renderItem={(movie) => (
+            <Link to={`/movies/${movie.id}`}>
+              <div
+                className="h-[420px] rounded-3xl overflow-hidden shadow-lg
+        hover:shadow-yellow-900/30 hover:scale-[1.02]
+        transition-all duration-300 relative"
+                style={{
+                  backgroundImage: `url(${movie.imageUrl})`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                }}
+              >
+                <div
+                  className="absolute inset-0 bg-gradient-to-t
+        from-black/80 via-transparent to-transparent flex
+        flex-col justify-end p-8"
+                >
+                  <h3 className="text-white text-3xl font-bold">
+                    {movie.title}
+                  </h3>
 
-        {/* eventually I'll have a carousel with the 5 movies that have the highest avg reviews */}
-        {/* and then this grid with all movies below it */}
-        {/* and maybe some more hover effects or something */}
+                  <div className="flex items-center gap-3 mt-2">
+                    <span className="text-yellow-400 font-bold text-xl">
+                      ★ {movie.averageRating?.toFixed(1)}/5
+                    </span>
+
+                    <span className="text-white">
+                      ({movie.reviewCount} reviews)
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </Link>
+          )}
+        />
 
         {/* Movie grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="max-w-7xl mx-auto pl-8">
+          <h2 className="text-3xl font-bold mb-6">All Movies</h2>
+        </div>
+
+        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {movies.map((movie) => (
             <Link to={`/movies/${movie.id}`}>
               <div
