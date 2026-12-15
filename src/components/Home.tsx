@@ -60,20 +60,14 @@ export default function Home() {
           renderItem={(movie) => (
             <Link to={`/movies/${movie.id}`}>
               <div
-                className="h-[420px] rounded-3xl overflow-hidden shadow-lg
-        hover:shadow-yellow-900/30 hover:scale-[1.02]
-        transition-all duration-300 relative"
+                className="h-[420px] rounded-3xl overflow-hidden shadow-lg hover:shadow-yellow-900/30 hover:scale-[1.02] transition-all duration-300 relative"
                 style={{
                   backgroundImage: `url(${movie.imageUrl})`,
                   backgroundSize: "cover",
                   backgroundPosition: "center",
                 }}
               >
-                <div
-                  className="absolute inset-0 bg-gradient-to-t
-        from-black/80 via-transparent to-transparent flex
-        flex-col justify-end p-8"
-                >
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-8">
                   <h3 className="text-white text-3xl font-bold">
                     {movie.title}
                   </h3>

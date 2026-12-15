@@ -32,8 +32,7 @@ export default function Carousel<T>({
         {/* Previous button */}
         <button
           onClick={previous}
-          className="bg-yellow-400 hover:bg-yellow-500 rounded-full
-          p-3 shadow-md transition"
+          className="bg-yellow-400 hover:bg-yellow-500 rounded-full p-3 shadow-md transition"
           aria-label="Previous slide"
         >
           &#10094;
@@ -47,8 +46,7 @@ export default function Carousel<T>({
         {/* Next button */}
         <button
           onClick={next}
-          className="bg-yellow-400 hover:bg-yellow-500 rounded-full
-          p-3 shadow-md transition"
+          className="bg-yellow-400 hover:bg-yellow-500 rounded-full p-3 shadow-md transition"
           aria-label="Next slide"
         >
           &#10095;
